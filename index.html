@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilingual Camp 2D1N - SMP Plus Al-Azhar Jolotundo & TLO Mr. Tumo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-fun {
+      font-family: 'Fredoka', cursive;
+    }
+    #modalOverlay {
+      display: none;
+    }
+    #modalOverlay.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-amber-50/50 text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- TOP BANNER -->
+  <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-slate-900 font-semibold text-xs md:text-sm py-2 px-4 text-center shadow-inner">
+    🎉 <strong>Liburan Ceria & Edukatif!</strong> Pendaftaran Kemah 2 Bahasa Dibuka Sampai 19 Desember 2026 🚀
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-amber-400 text-slate-900 font-extrabold px-3 py-1 rounded-2xl text-xs md:text-sm font-fun shadow-sm border border-amber-300">
+          2D1N CAMP
+        </div>
+        <div>
+          <span class="font-extrabold text-sm md:text-base text-blue-950 block leading-tight font-fun">SMP PLUS AL-AZHAR</span>
+          <span class="text-[10px] md:text-xs text-orange-600 font-bold block tracking-wider">JOLOTUNDO & TLO MR. TUMO</span>
+        </div>
+      </div>
+      <button onclick="openModal()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold px-4 py-2 rounded-full text-xs md:text-sm shadow-md transition flex items-center gap-1.5">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Daftar Cepat</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-gradient-to-b from-sky-400 via-sky-300 to-amber-50 pt-10 pb-16 px-4 overflow-hidden">
+    <div class="absolute top-5 left-5 text-white/30 text-5xl select-none"><i class="fa-solid fa-cloud"></i></div>
+    <div class="absolute top-12 right-8 text-white/30 text-6xl select-none"><i class="fa-solid fa-sun"></i></div>
+    
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+      
+      <!-- Hero Text -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-sky-900 font-bold px-4 py-1.5 rounded-full text-xs md:text-sm mb-4 shadow-sm border border-sky-200">
+          <span class="text-base">✨</span> !هيا نتحدّث العربية & Let's Speak English!
+        </div>
+        
+        <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-tight font-fun mb-4">
+          Pulang Camp Mahir <span class="text-orange-500 underline decoration-amber-400 decoration-wavy">2 Bahasa</span>!
+        </h1>
+        
+        <p class="text-base md:text-lg font-bold text-slate-700 mb-6 font-fun">
+          <span class="bg-red-500 text-white px-3 py-1 rounded-xl shadow-sm inline-block transform -rotate-1">
+            🎈 Liburan Telah Tiba, Yuk Ikuti Kemah Bahasa!
+          </span>
+        </p>
+
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-6 bg-white/70 backdrop-blur-md p-4 md:p-5 rounded-2xl border border-white shadow-sm">
+          A fun bilingual camp to practice Arabic & English through active learning, conversation habit, educational games, and shared activities that build confidence, vocabulary, communication skills, and friendship.
+        </p>
+
+        <!-- Quick Info Tags -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
+          <span class="bg-amber-300 text-slate-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar-day text-orange-600"></i> 20 - 21 Des 2026
+          </span>
+          <span class="bg-sky-100 text-sky-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-red-500"></i> Gedung SMP Plus Al-Azhar
+          </span>
+          <span class="bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-user-graduate text-emerald-700"></i> Siswa/i SD, MI, SMP
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+          <button onclick="openModal()" class="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition text-center font-fun text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-lg"></i>
+            <span>DAFTAR SEKARANG (100K)</span>
+          </button>
+          <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20tanya%20tentang%20Bilingual%20Camp" target="_blank" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-emerald-700 font-bold px-5 py-3.5 rounded-2xl shadow-md border border-emerald-200 transition text-center text-sm flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg text-emerald-500"></i>
+            <span>Tanya via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Photo Frame -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative max-w-sm w-full">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-amber-200/80 rotate-2 z-20 shadow-sm border border-amber-300/50 rounded-sm"></div>
+          
+          <div class="bg-white p-4 rounded-3xl shadow-xl border-4 border-white transform rotate-1 transition hover:rotate-0">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-100">
+              <img src="foto-camp.jpg" alt="Foto Dokumentasi Bilingual Camp" class="w-full h-full object-cover">
+              <span class="absolute bottom-2 left-2 bg-slate-900/75 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                📸 Dokumentasi Keseruan Camp
+              </span>
+            </div>
+            <div class="mt-3 text-center">
+              <p class="font-fun font-bold text-slate-800 text-sm">Kemah Bahasa & Petualangan Ceria</p>
+              <p class="text-xs text-slate-500">SMP Plus Al-Azhar Jolotundo & TLO Mr. Tumo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COUNTDOWN SECTION -->
+  <section class="max-w-4xl mx-auto px-4 -mt-6 relative z-20">
+    <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-5 rounded-3xl shadow-xl border-4 border-white flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left">
+        <span class="bg-red-500 text-white font-bold text-[10px] uppercase px-2.5 py-0.5 rounded-full">Batas Pendaftaran</span>
+        <h3 class="font-fun text-lg md:text-xl font-bold mt-1 text-amber-300">19 Desember 2026</h3>
+      </div>
+      
+      <div class="flex items-center gap-2 text-center" id="countdown">
+        <div class="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/20 min-w-[55px]">
+          <span id="cd-days" class="font-fun text-xl font-black text-amber-300 block">00</span>
+          <span class="text-[10px] text-slate-300 uppercase">Hari</span>
+        </div>
+        <span class="font-bold text-amber-400 text-lg">:</span>
+        <div class="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/20 min-w-[55px]">
+          <span id="cd-hours" class="font-fun text-xl font-black text-amber-300 block">00</span>
+          <span class="text-[10px] text-slate-300 uppercase">Jam</span>
+        </div>
+        <span class="font-bold text-amber-400 text-lg">:</span>
+        <div class="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/20 min-w-[55px]">
+          <span id="cd-mins" class="font-fun text-xl font-black text-amber-300 block">00</span>
+          <span class="text-[10px] text-slate-300 uppercase">Menit</span>
+        </div>
+        <span class="font-bold text-amber-400 text-lg">:</span>
+        <div class="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/20 min-w-[55px]">
+          <span id="cd-secs" class="font-fun text-xl font-black text-amber-300 block">00</span>
+          <span class="text-[10px] text-slate-300 uppercase">Detik</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS / BIAYA & INCLUDE -->
+  <section class="max-w-5xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <span class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full font-fun">FASILITAS LENGKAP</span>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-blue-950 font-fun mt-2">Investasi & Yang Didapatkan</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card Biaya -->
+      <div class="bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 rounded-3xl p-6 text-slate-900 shadow-lg relative overflow-hidden flex flex-col justify-between">
+        <div class="absolute -right-6 -bottom-6 text-slate-900/10 text-9xl font-black select-none">100K</div>
+        <div>
+          <span class="bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Biaya Terjangkau</span>
+          <h3 class="text-xl font-extrabold font-fun mt-3">Biaya Pendaftaran</h3>
+          <div class="my-5">
+            <span class="text-5xl font-black font-fun">100K</span>
+            <span class="text-sm font-bold block text-slate-800 mt-1">/ Peserta (Rp 100.000)</span>
+          </div>
+        </div>
+        <div class="bg-white/40 backdrop-blur-md p-3 rounded-2xl text-xs font-bold text-slate-900 text-center border border-white/40">
+          🎁 Termasuk Semua Fasilitas & Makan 4x!
+        </div>
+      </div>
+
+      <!-- Card Include -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Sudah Termasuk</span>
+          <h3 class="text-xl font-extrabold font-fun text-blue-950 mt-3 mb-4">Include Acara</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center text-slate-700 font-semibold text-sm">
+              <span class="w-7 h-7 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mr-3 shrink-0"><i class="fa-solid fa-certificate"></i></span>
+              Sertifikat Acara
+            </li>
+            <li class="flex items-center text-slate-700 font-semibold text-sm">
+              <span class="w-7 h-7 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mr-3 shrink-0"><i class="fa-solid fa-utensils"></i></span>
+              Makan 4x Selama Camp
+            </li>
+            <li class="flex items-center text-slate-700 font-semibold text-sm">
+              <span class="w-7 h-7 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mr-3 shrink-0"><i class="fa-solid fa-gift"></i></span>
+              Souvenir Spesial
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card Free Pack -->
+      <div class="bg-sky-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Bonus Gratis</span>
+          <h3 class="text-xl font-extrabold font-fun text-amber-300 mt-3 mb-3">Free Stationery Pack</h3>
+          <p class="text-xs text-sky-200 mb-4">Perlengkapan alat tulis gratis untuk mendukung aktivitas belajar:</p>
+          <ul class="space-y-2 text-xs font-medium">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Map Mika</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Pulpen & Buku</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Stiker / Pin Acara</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> ID Card Peserta</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TUTORS SECTION -->
+  <section class="bg-gradient-to-b from-amber-50 to-sky-50 py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full font-fun">TIM PEMATERI</span>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-blue-950 font-fun mt-2">Tutor & Pembimbing</h2>
+        <p class="text-slate-600 text-sm mt-1">Pengajar berpengalaman yang siap menemani keseruan adik-adik</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+          <div class="w-14 h-14 bg-amber-400 text-slate-900 font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">1</div>
+          <h4 class="font-bold text-slate-800 font-fun text-base">Mayla ZN, S.Pd.</h4>
+          <p class="text-xs text-orange-600 font-semibold mt-1">Tutor MR. Tumo Bojonegoro</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+          <div class="w-14 h-14 bg-sky-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">2</div>
+          <h4 class="font-bold text-slate-800 font-fun text-base">Zilvia Nur Izzattisselim</h4>
+          <p class="text-xs text-sky-600 font-semibold mt-1">Tutor MR. Tumo Bojonegoro</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+          <div class="w-14 h-14 bg-emerald-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">3</div>
+          <h4 class="font-bold text-slate-800 font-fun text-base">Miss Pipit</h4>
+          <p class="text-xs text-emerald-600 font-semibold mt-1">Tutor Bahasa</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+          <div class="w-14 h-14 bg-purple-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">4</div>
+          <h4 class="font-bold text-slate-800 font-fun text-base">Ustazah Umi Robia'tin Musfa'ah</h4>
+          <p class="text-xs text-purple-600 font-semibold mt-1">Pembimbing Acara</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER -->
+  <footer class="bg-blue-950 text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold font-fun text-amber-300 mb-3">
+        Daftarkan Dirimu Sekarang!
+      </h2>
+      <p class="text-slate-300 text-sm max-w-lg mx-auto mb-8">
+        Jangan lewatkan liburan seru dan bermanfaat bersama teman-teman baru di Bilingual Camp!
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+        <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition">
+          <i class="fa-brands fa-whatsapp text-2xl"></i>
+          <div class="text-left">
+            <div class="text-[10px] text-emerald-100 uppercase font-semibold">Kontak Panitia 1</div>
+            <div class="text-sm font-extrabold">Ustdh Yanti (0822-3245-1546)</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/6281237045708?text=Halo%20Ustdh%20Ulfa,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition">
+          <i class="fa-brands fa-whatsapp text-2xl"></i>
+          <div class="text-left">
+            <div class="text-[10px] text-emerald-100 uppercase font-semibold">Kontak Panitia 2</div>
+            <div class="text-sm font-extrabold">Ustdh Ulfa (0812-3704-5708)</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="border-t border-blue-900 pt-6 text-xs text-slate-400">
+        <p>© 2026 SMP Plus Al-Azhar Jolotundo & TLO Mr. Tumo. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FORM MODAL (STABLE & FIXED POSITION) -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm justify-center items-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-amber-300 relative my-auto">
+      
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center font-bold text-lg transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase font-fun">Formulir Cepat</span>
+        <h3 class="text-xl font-extrabold text-blue-950 font-fun mt-1">Daftar Bilingual Camp</h3>
+        <p class="text-xs text-slate-500">Isi data di bawah untuk terhubung langsung ke WhatsApp Admin</p>
+      </div>
+
+      <form onsubmit="submitForm(event)" class="space-y-3 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap Siswa/i *</label>
+          <input type="text" id="namaSiswa" required placeholder="Contoh: Ahmad Rizky" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenjang *</label>
+            <select id="jenjang" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm bg-white">
+              <option value="SD / MI">SD / MI</option>
+              <option value="SMP">SMP</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas *</label>
+            <input type="text" id="kelas" required placeholder="Misal: Kelas 5" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Orang Tua / Wali *</label>
+          <input type="text" id="namaOrangTua" required placeholder="Contoh: Bapak Hendra" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pilih Admin WhatsApp *</label>
+          <select id="adminWA" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm bg-white">
+            <option value="6282232451546">Ustdh Yanti (0822-3245-1546)</option>
+            <option value="6281237045708">Ustdh Ulfa (0812-3704-5708)</option>
+          </select>
+        </div>
+
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 flex justify-between items-center text-xs font-bold text-slate-800">
+          <span>Biaya Pendaftaran:</span>
+          <span class="text-orange-600 text-sm font-fun">Rp 100.000</span>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 rounded-xl shadow-md font-fun text-sm flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>KIRIM FORM VIA WHATSAPP</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      const nama = document.getElementById('namaSiswa').value;
+      const jenjang = document.getElementById('jenjang').value;
+      const kelas = document.getElementById('kelas').value;
+      const orangTua = document.getElementById('namaOrangTua').value;
+      const adminNo = document.getElementById('adminWA').value;
+
+      const text = `Assalamu'alaikum, saya ingin mendaftarkan putra/putri saya untuk *Bilingual Camp 2D1N*:%0A%0A` +
+                   `• *Nama Siswa*: ${nama}%0A` +
+                   `• *Jenjang & Kelas*: ${jenjang} - ${kelas}%0A` +
+                   `• *Nama Orang Tua/Wali*: ${orangTua}%0A` +
+                   `• *Biaya*: Rp 100.000%0A%0AMohon informasi langkah selanjutnya. Terima kasih!`;
+
+      window.open(`https://wa.me/${adminNo}?text=${text}`, '_blank');
+      closeModal();
+    }
+
+    const targetDate = new Date("December 19, 2026 23:59:59").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<span class="text-amber-300 font-bold">Pendaftaran Ditutup</span>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
