@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bilingual Camp 2D1N - SMP Plus Al-Azhar Jolotundo & TLO Mr. Tumo</title>
+  <title>Bilingual Camp 2D1N - SMP Plus Al-Azhar Jolotundo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,58 +20,105 @@
     #modalOverlay.active {
       display: flex;
     }
+
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.8); }
+    }
+    @keyframes bgGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes bubbleFloat {
+      0% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-20px) scale(1.1); opacity: 0.6; }
+      100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animated-bg {
+      background: linear-gradient(-45deg, #38bdf8, #0284c7, #38bdf8, #fef08a);
+      background-size: 300% 300%;
+      animation: bgGradientShift 10s ease infinite;
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-glow {
+      animation: pulseGlow 2.5s infinite;
+    }
+    .animate-bubble-1 {
+      animation: bubbleFloat 6s ease-in-out infinite;
+    }
+    .animate-bubble-2 {
+      animation: bubbleFloat 8s ease-in-out infinite 2s;
+    }
+    .animate-badge {
+      animation: badgeBounce 2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-amber-50/50 text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
 
   <!-- TOP BANNER -->
-  <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-slate-900 font-semibold text-xs md:text-sm py-2 px-4 text-center shadow-inner">
+  <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-slate-900 font-semibold text-xs md:text-sm py-2 px-4 text-center shadow-inner relative z-50">
     🎉 <strong>Liburan Ceria & Edukatif!</strong> Pendaftaran Kemah 2 Bahasa Dibuka Sampai 19 Desember 2026 🚀
   </div>
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+  <!-- NAVBAR WITH SMP LOGO -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex justify-between items-center">
       <div class="flex items-center space-x-3">
-        <div class="bg-amber-400 text-slate-900 font-extrabold px-3 py-1 rounded-2xl text-xs md:text-sm font-fun shadow-sm border border-amber-300">
-          2D1N CAMP
-        </div>
+        <!-- SMP LOGO -->
+        <img src="logo-smp.png" alt="Logo SMP Plus Al-Azhar Jolotundo" class="w-10 h-10 md:w-12 md:h-12 object-contain drop-shadow-sm">
         <div>
           <span class="font-extrabold text-sm md:text-base text-blue-950 block leading-tight font-fun">SMP PLUS AL-AZHAR</span>
           <span class="text-[10px] md:text-xs text-orange-600 font-bold block tracking-wider">JOLOTUNDO & TLO MR. TUMO</span>
         </div>
       </div>
-      <button onclick="openModal()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold px-4 py-2 rounded-full text-xs md:text-sm shadow-md transition flex items-center gap-1.5">
+      <button onclick="openModal()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold px-4 py-2 rounded-full text-xs md:text-sm shadow-md transition flex items-center gap-1.5 animate-badge">
         <i class="fa-solid fa-paper-plane"></i>
         <span>Daftar Cepat</span>
       </button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative bg-gradient-to-b from-sky-400 via-sky-300 to-amber-50 pt-10 pb-16 px-4 overflow-hidden">
-    <div class="absolute top-5 left-5 text-white/30 text-5xl select-none"><i class="fa-solid fa-cloud"></i></div>
-    <div class="absolute top-12 right-8 text-white/30 text-6xl select-none"><i class="fa-solid fa-sun"></i></div>
+  <!-- HERO SECTION WITH ANIMATED BACKGROUND & FLOATING BUBBLES -->
+  <section class="relative animated-bg pt-10 pb-16 px-4 overflow-hidden text-slate-900">
+    <!-- Floating Background Bubbles -->
+    <div class="absolute top-8 left-10 w-24 h-24 bg-white/20 rounded-full blur-xl pointer-events-none animate-bubble-1"></div>
+    <div class="absolute bottom-12 right-12 w-36 h-36 bg-amber-300/30 rounded-full blur-2xl pointer-events-none animate-bubble-2"></div>
     
     <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
       
       <!-- Hero Text -->
       <div class="lg:col-span-7 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-sky-900 font-bold px-4 py-1.5 rounded-full text-xs md:text-sm mb-4 shadow-sm border border-sky-200">
-          <span class="text-base">✨</span> !هيا نتحدّث العربية & Let's Speak English!
+        <!-- Logo Badge Header -->
+        <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm text-sky-900 font-bold px-4 py-1.5 rounded-full text-xs md:text-sm mb-4 shadow-sm border border-sky-200 animate-badge">
+          <img src="logo-smp.png" alt="Logo SMP" class="w-5 h-5 object-contain">
+          <span>!هيا نتحدّث العربية & Let's Speak English!</span>
         </div>
         
         <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-tight font-fun mb-4">
-          Pulang Camp Mahir <span class="text-orange-500 underline decoration-amber-400 decoration-wavy">2 Bahasa</span>!
+          BILINGUAL CAMP <span class="text-amber-300 underline decoration-orange-500 decoration-wavy drop-shadow-sm">2D1N</span>
         </h1>
         
-        <p class="text-base md:text-lg font-bold text-slate-700 mb-6 font-fun">
-          <span class="bg-red-500 text-white px-3 py-1 rounded-xl shadow-sm inline-block transform -rotate-1">
+        <p class="text-base md:text-lg font-bold text-slate-800 mb-6 font-fun">
+          <span class="bg-red-500 text-white px-3 py-1.5 rounded-xl shadow-md inline-block transform -rotate-1 animate-float">
             🎈 Liburan Telah Tiba, Yuk Ikuti Kemah Bahasa!
           </span>
         </p>
 
-        <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-6 bg-white/70 backdrop-blur-md p-4 md:p-5 rounded-2xl border border-white shadow-sm">
+        <p class="text-slate-800 font-medium text-sm md:text-base leading-relaxed mb-6 bg-white/85 backdrop-blur-md p-4 md:p-5 rounded-2xl border border-white shadow-sm">
           A fun bilingual camp to practice Arabic & English through active learning, conversation habit, educational games, and shared activities that build confidence, vocabulary, communication skills, and friendship.
         </p>
 
@@ -80,7 +127,7 @@
           <span class="bg-amber-300 text-slate-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
             <i class="fa-solid fa-calendar-day text-orange-600"></i> 20 - 21 Des 2026
           </span>
-          <span class="bg-sky-100 text-sky-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
+          <span class="bg-white/90 text-sky-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
             <i class="fa-solid fa-location-dot text-red-500"></i> Gedung SMP Plus Al-Azhar
           </span>
           <span class="bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
@@ -89,26 +136,36 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-          <button onclick="openModal()" class="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition text-center font-fun text-base flex items-center justify-center gap-2">
+          <button onclick="openModal()" class="w-full sm:w-auto bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 hover:scale-105 active:scale-95 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-xl transition-all duration-300 text-center font-fun text-base flex items-center justify-center gap-2 animate-glow">
             <i class="fa-solid fa-pen-to-square text-lg"></i>
             <span>DAFTAR SEKARANG (100K)</span>
           </button>
-          <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20tanya%20tentang%20Bilingual%20Camp" target="_blank" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-emerald-700 font-bold px-5 py-3.5 rounded-2xl shadow-md border border-emerald-200 transition text-center text-sm flex items-center justify-center gap-2">
+          <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20tanya%20tentang%20Bilingual%20Camp" target="_blank" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-emerald-700 font-bold px-5 py-3.5 rounded-2xl shadow-md border border-emerald-200 transition text-center text-sm flex items-center justify-center gap-2 hover:scale-105">
             <i class="fa-brands fa-whatsapp text-lg text-emerald-500"></i>
             <span>Tanya via WhatsApp</span>
           </a>
         </div>
       </div>
 
-      <!-- Hero Photo Frame -->
+      <!-- Hero Photo Frame with Floating Animation & Logo Badge -->
       <div class="lg:col-span-5 flex justify-center">
-        <div class="relative max-w-sm w-full">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-amber-200/80 rotate-2 z-20 shadow-sm border border-amber-300/50 rounded-sm"></div>
+        <div class="relative max-w-sm w-full animate-float">
+          <!-- Tape decoration -->
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-amber-200/90 rotate-2 z-20 shadow-sm border border-amber-300 rounded-sm"></div>
           
-          <div class="bg-white p-4 rounded-3xl shadow-xl border-4 border-white transform rotate-1 transition hover:rotate-0">
-            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-100">
+          <div class="bg-white p-4 rounded-3xl shadow-2xl border-4 border-white transform rotate-1 transition hover:rotate-0">
+            <!-- Badge logo on photo -->
+            <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <img src="logo-smp.png" alt="Logo SMP" class="w-6 h-6 object-contain">
+                <span class="text-xs font-bold text-blue-950 font-fun">SMP Plus Al-Azhar</span>
+              </div>
+              <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-md">2D1N</span>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-100 shadow-inner">
               <img src="foto-camp.jpg" alt="Foto Dokumentasi Bilingual Camp" class="w-full h-full object-cover">
-              <span class="absolute bottom-2 left-2 bg-slate-900/75 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+              <span class="absolute bottom-2 left-2 bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
                 📸 Dokumentasi Keseruan Camp
               </span>
             </div>
@@ -125,10 +182,13 @@
 
   <!-- COUNTDOWN SECTION -->
   <section class="max-w-4xl mx-auto px-4 -mt-6 relative z-20">
-    <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-5 rounded-3xl shadow-xl border-4 border-white flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="text-center md:text-left">
-        <span class="bg-red-500 text-white font-bold text-[10px] uppercase px-2.5 py-0.5 rounded-full">Batas Pendaftaran</span>
-        <h3 class="font-fun text-lg md:text-xl font-bold mt-1 text-amber-300">19 Desember 2026</h3>
+    <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white p-5 rounded-3xl shadow-2xl border-4 border-white flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left flex items-center gap-3">
+        <img src="logo-smp.png" alt="Logo" class="w-10 h-10 object-contain hidden sm:block">
+        <div>
+          <span class="bg-red-500 text-white font-bold text-[10px] uppercase px-2.5 py-0.5 rounded-full">Batas Pendaftaran</span>
+          <h3 class="font-fun text-lg md:text-xl font-bold mt-1 text-amber-300">19 Desember 2026</h3>
+        </div>
       </div>
       
       <div class="flex items-center gap-2 text-center" id="countdown">
@@ -165,7 +225,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
       <!-- Card Biaya -->
-      <div class="bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 rounded-3xl p-6 text-slate-900 shadow-lg relative overflow-hidden flex flex-col justify-between">
+      <div class="bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 rounded-3xl p-6 text-slate-900 shadow-lg relative overflow-hidden flex flex-col justify-between hover:scale-[1.02] transition">
         <div class="absolute -right-6 -bottom-6 text-slate-900/10 text-9xl font-black select-none">100K</div>
         <div>
           <span class="bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Biaya Terjangkau</span>
@@ -181,7 +241,7 @@
       </div>
 
       <!-- Card Include -->
-      <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 flex flex-col justify-between">
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 flex flex-col justify-between hover:scale-[1.02] transition">
         <div>
           <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Sudah Termasuk</span>
           <h3 class="text-xl font-extrabold font-fun text-blue-950 mt-3 mb-4">Include Acara</h3>
@@ -203,7 +263,7 @@
       </div>
 
       <!-- Card Free Pack -->
-      <div class="bg-sky-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between">
+      <div class="bg-sky-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between hover:scale-[1.02] transition">
         <div>
           <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase font-fun">Bonus Gratis</span>
           <h3 class="text-xl font-extrabold font-fun text-amber-300 mt-3 mb-3">Free Stationery Pack</h3>
@@ -231,25 +291,25 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-lg transition transform hover:-translate-y-1 text-center">
           <div class="w-14 h-14 bg-amber-400 text-slate-900 font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">1</div>
           <h4 class="font-bold text-slate-800 font-fun text-base">Mayla ZN, S.Pd.</h4>
           <p class="text-xs text-orange-600 font-semibold mt-1">Tutor MR. Tumo Bojonegoro</p>
         </div>
 
-        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-lg transition transform hover:-translate-y-1 text-center">
           <div class="w-14 h-14 bg-sky-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">2</div>
           <h4 class="font-bold text-slate-800 font-fun text-base">Zilvia Nur Izzattisselim</h4>
           <p class="text-xs text-sky-600 font-semibold mt-1">Tutor MR. Tumo Bojonegoro</p>
         </div>
 
-        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-lg transition transform hover:-translate-y-1 text-center">
           <div class="w-14 h-14 bg-emerald-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">3</div>
           <h4 class="font-bold text-slate-800 font-fun text-base">Miss Pipit</h4>
           <p class="text-xs text-emerald-600 font-semibold mt-1">Tutor Bahasa</p>
         </div>
 
-        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition text-center">
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-lg transition transform hover:-translate-y-1 text-center">
           <div class="w-14 h-14 bg-purple-400 text-white font-extrabold rounded-2xl flex items-center justify-center mx-auto mb-3 font-fun text-xl">4</div>
           <h4 class="font-bold text-slate-800 font-fun text-base">Ustazah Umi Robia'tin Musfa'ah</h4>
           <p class="text-xs text-purple-600 font-semibold mt-1">Pembimbing Acara</p>
@@ -259,9 +319,12 @@
     </div>
   </section>
 
-  <!-- CONTACT & FOOTER -->
+  <!-- CONTACT & FOOTER WITH UPDATED COPYRIGHT -->
   <footer class="bg-blue-950 text-white py-12 px-4">
     <div class="max-w-4xl mx-auto text-center">
+      <!-- School Logo in Footer -->
+      <img src="logo-smp.png" alt="Logo SMP Plus Al-Azhar Jolotundo" class="w-16 h-16 mx-auto mb-4 object-contain">
+      
       <h2 class="text-2xl md:text-3xl font-extrabold font-fun text-amber-300 mb-3">
         Daftarkan Dirimu Sekarang!
       </h2>
@@ -270,7 +333,7 @@
       </p>
 
       <div class="flex flex-col sm:flex-row justify-center gap-4 mb-10">
-        <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition">
+        <a href="https://wa.me/6282232451546?text=Halo%20Ustdh%20Yanti,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition hover:scale-105">
           <i class="fa-brands fa-whatsapp text-2xl"></i>
           <div class="text-left">
             <div class="text-[10px] text-emerald-100 uppercase font-semibold">Kontak Panitia 1</div>
@@ -278,7 +341,7 @@
           </div>
         </a>
 
-        <a href="https://wa.me/6281237045708?text=Halo%20Ustdh%20Ulfa,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition">
+        <a href="https://wa.me/6281237045708?text=Halo%20Ustdh%20Ulfa,%20saya%20ingin%20mendaftar%20Bilingual%20Camp" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition hover:scale-105">
           <i class="fa-brands fa-whatsapp text-2xl"></i>
           <div class="text-left">
             <div class="text-[10px] text-emerald-100 uppercase font-semibold">Kontak Panitia 2</div>
@@ -287,8 +350,9 @@
         </a>
       </div>
 
+      <!-- UPDATED COPYRIGHT -->
       <div class="border-t border-blue-900 pt-6 text-xs text-slate-400">
-        <p>© 2026 SMP Plus Al-Azhar Jolotundo & TLO Mr. Tumo. All rights reserved.</p>
+        <p>© 2026 Antara Kita & SMP Plus Al-Azhar Jolotundo. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -302,6 +366,9 @@
       </button>
 
       <div class="text-center mb-5">
+        <div class="flex justify-center mb-2">
+          <img src="logo-smp.png" alt="Logo SMP" class="w-10 h-10 object-contain">
+        </div>
         <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase font-fun">Formulir Cepat</span>
         <h3 class="text-xl font-extrabold text-blue-950 font-fun mt-1">Daftar Bilingual Camp</h3>
         <p class="text-xs text-slate-500">Isi data di bawah untuk terhubung langsung ke WhatsApp Admin</p>
